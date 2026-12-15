@@ -1,11 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>Bul about page</h1>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Biz haqimizda — Yorqin{% endblock %}
+
+{% block content %}
+<section class="about-hero">
+    <span class="eyebrow"><span class="eyebrow-spark">✳</span> BIZ HAQIMIZDA</span>
+    <h1>Yaxshi narsalar<br><span>ulashilganda</span> yanada go‘zal.</h1>
+    <p>Yorqin — yoqimli topilmalarni bir joyga jamlaydigan sodda va samimiy makon. Bu yerda har bir mahsulot o‘z hikoyasiga ega.</p>
+    <a class="button button-dark" href="{{ url_for('homepage') }}">Topilmalarni ko‘rish <span aria-hidden="true">→</span></a>
+</section>
+
+<section class="about-values">
+    <article class="value-card value-peach">
+        <span class="value-icon">✿</span>
+        <span class="eyebrow">01 — SODDA</span>
+        <h2>Faqat keraklisi.</h2>
+        <p>Mahsulotlarni topish va ulashish oson bo‘lishi kerak — biz shunga ishonamiz.</p>
+    </article>
+    <article class="value-card value-yellow">
+        <span class="value-icon">✦</span>
+        <span class="eyebrow">02 — SAMIMIY</span>
+        <h2>Yaxshi tanlovlar.</h2>
+        <p>Har bir yangi topilma kimningdir kuniga quvonch olib kirishi mumkin.</p>
+    </article>
+    <article class="value-card value-lilac">
+        <span class="value-icon">✳</span>
+        <span class="eyebrow">03 — YORQIN</span>
+        <h2>Ko‘proq rang.</h2>
+        <p>Kundalik hayotga ozgina rang va ilhom qo‘shish uchun shu yerdamiz.</p>
+    </article>
+</section>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Mahsulot qo‘shish — Yorqin{% endblock %}
+
+{% block content %}
+<section class="form-layout">
+    <div class="form-intro">
+        <span class="eyebrow"><span class="eyebrow-spark">✳</span> YANGI TOPILMA</span>
+        <h1>Yaxshi narsani<br><span>ulashing.</span></h1>
+        <p>Mahsulotingiz haqida qisqacha yozing. Balki aynan shu narsa kimningdir yangi sevimlisiga aylanar.</p>
+        <div class="form-aside">
+            <span class="aside-icon">✦</span>
+            <span>Yaxshi topilma<br>doim ulashishga arziydi.</span>
+        </div>
+    </div>
+    <form class="product-form" method="post">
+        <div class="form-heading">
+            <span class="form-step">01 / 01</span>
+            <h2>Mahsulot ma’lumotlari</h2>
+            <p>Barcha maydonlarni to‘ldiring.</p>
+        </div>
+        <label for="tovar">Mahsulot nomi <span>*</span></label>
+        <input id="tovar" type="text" name="tovar" placeholder="Masalan, qo‘l mehnati krujkasi" maxlength="120" required>
+
+        <label for="price">Narxi <span>*</span></label>
+        <div class="price-input">
+            <input id="price" type="number" name="price" placeholder="0" min="0" step="1" required>
+            <span>so‘m</span>
+        </div>
+
+        <label for="maglumat">Qisqacha ma’lumot <span>*</span></label>
+        <textarea id="maglumat" name="maglumat" rows="4" placeholder="Mahsulot nimasi bilan alohida?" maxlength="500" required></textarea>
+
+        <button class="button button-dark form-submit" type="submit">Mahsulotni qo‘shish <span aria-hidden="true">↗</span></button>
+        <p class="form-footnote"><span>*</span> Majburiy maydonlar</p>
+    </form>
+</section>
+{% endblock %}

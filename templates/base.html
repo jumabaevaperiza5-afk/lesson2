@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fffaf4">
+    <title>{% block title %}Yorqin — quvonchli xaridlar{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav-wrap" aria-label="Asosiy menyu">
+            <a class="brand" href="{{ url_for('homepage') }}" aria-label="Yorqin bosh sahifa">
+                <span class="brand-mark">y</span>
+                <span>yorqin<span class="brand-dot">.</span></span>
+            </a>
+            <div class="nav-links">
+                <a class="{{ 'is-active' if request.endpoint == 'homepage' else '' }}" href="{{ url_for('homepage') }}">Bosh sahifa</a>
+                <a class="{{ 'is-active' if request.endpoint == 'aboutpage' else '' }}" href="{{ url_for('aboutpage') }}">Biz haqimizda</a>
+            </div>
+            <a class="button button-small button-dark nav-cta" href="{{ url_for('add_pr') }}">
+                Mahsulot qo‘shish <span aria-hidden="true">↗</span>
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="notice-wrap">
+                    {% for category, message in messages %}
+                        <div class="notice notice-{{ category }}" role="status">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="{{ url_for('homepage') }}">
+            <span class="brand-mark">y</span>
+            <span>yorqin<span class="brand-dot">.</span></span>
+        </a>
+        <p>Yaxshi tanlovlar, yorqin kayfiyat.</p>
+        <span class="footer-copy">© 2026 Yorqin</span>
+    </footer>
+</body>
+</html>

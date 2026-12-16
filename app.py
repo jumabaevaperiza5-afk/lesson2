@@ -2,7 +2,7 @@ from contextlib import closing
 import os
 import sqlite3
 
-from flask import Flask, flash, redirect, render_template, request, url_for
+from flask import Flask, flash, make_response, redirect, render_template, request, url_for
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "local-development-key")
@@ -53,7 +53,9 @@ init_db()
 
 @app.route("/")
 def homepage():
-    return render_template("home.html", products=get_products())
+    response = make_response(render_template("home.html", products=get_products()))
+    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    return response
 
 
 @app.route("/about")

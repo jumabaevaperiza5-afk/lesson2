@@ -44,8 +44,8 @@
         <div class="product-grid">
             {% for product in products %}
                 <article class="product-card">
-                    <div class="product-visual product-visual-{{ loop.index0 % 4 }}">
-                        <span class="product-visual-shape">{{ ["✳", "✦", "◈", "✿"][loop.index0 % 4] }}</span>
+                    <div class="product-visual product-visual-{{ product["id"] % 4 }}">
+                        <span class="product-visual-shape">{{ ["✳", "✦", "◈", "✿"][product["id"] % 4] }}</span>
                         <span class="product-number">{{ "%02d"|format(loop.index) }}</span>
                     </div>
                     <div class="product-info">
